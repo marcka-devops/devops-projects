@@ -1,0 +1,22 @@
+# Argo CD Application: continuously deploys the product-catalog service.
+# GitHub Actions builds a new image on every PR and commits the new tag to
+# kubernetes/productcatalog/deploy.yaml. Once that change lands on main,
+# Argo CD detects the drift and syncs the cluster to match Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-catalog
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/marck-devops/ultimate-devops-project-demo.git
+    targetRevision: main
+    path: kubernetes/productcatalog
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true     # delete resources removed from Git
+      selfHeal: true  # revert manual changes made with kubectl
