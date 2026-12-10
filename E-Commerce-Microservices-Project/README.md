@@ -6,8 +6,6 @@ A production-style DevOps project built on top of the [OpenTelemetry Astronomy S
 
 ![Architecture: GitHub Actions CI builds the product-catalog image and updates the manifest in Git; Argo CD watches main and syncs it to Amazon EKS in a Terraform-provisioned VPC behind an ALB](docs/images/architecture.png)
 
-The source for the diagram is [docs/images/architecture.svg](docs/images/architecture.svg).
-
 ## What I built
 
 | Area | Implementation |
